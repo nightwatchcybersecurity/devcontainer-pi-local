@@ -1,0 +1,18 @@
+{
+  "name": "devcontainer-pi-local",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Sample dev container for the Pi coding agent with local models. This package only holds the test tooling.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "lint": "shellcheck .devcontainer/post_create.sh",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@copilotkit/aimock": "1.62.0",
+    "@devcontainers/cli": "0.93.0"
+  }
+}

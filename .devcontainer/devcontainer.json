@@ -1,0 +1,26 @@
+{
+  "name": "devcontainer-pi-local",
+  // Node 24 on Debian Bookworm, with git, sudo (used by post_create.sh) and a non-root "node" user.
+  // Pi's own Docker guide uses node:24-bookworm-slim instead:
+  // https://docs.earendil.com/pi/latest/containerization#run-pi-in-plain-docker
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "runArgs": [
+    // Makes host.docker.internal resolve to the host on Linux too (Docker Desktop already does).
+    "--add-host=host.docker.internal:host-gateway"
+  ],
+  "mounts": [
+    // Persists Pi settings and sessions across rebuilds, one volume per project.
+    "source=pi-agent-${devcontainerId},target=/home/node/.pi/agent,type=volume"
+  ],
+  // Read by post_create.sh and by the pi-local-models extension. Edit and rebuild to change.
+  "containerEnv": {
+    // npm version for Pi itself. Use an exact version to pin.
+    "PI_VERSION": "latest",
+    // npm version for the pi-local-models extension.
+    "PI_LOCAL_MODELS_VERSION": "latest",
+    // Local model server (OpenAI-compatible API). Use port 8000 for Splash, and 1234 for LM Studio.
+    "LOCAL_LLM_URL": "http://host.docker.internal:8000/v1"
+  },
+  // Installation script called after the container is first created.
+  "postCreateCommand": "bash .devcontainer/post_create.sh"
+}

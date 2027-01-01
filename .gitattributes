@@ -1,0 +1,2 @@
+# Keep shell scripts on LF, even for Windows checkouts with core.autocrlf=true. CRLF breaks bash.
+*.sh text eol=lf
