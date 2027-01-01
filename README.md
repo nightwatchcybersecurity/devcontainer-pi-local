@@ -5,7 +5,7 @@ A sample [dev container](https://containers.dev) that runs the [Pi coding agent]
 model server.
 
 Please read our blog post:
-TBD
+https://wwws.nightwatchcybersecurity.com/2027/01/01/good-enough-local-sandboxing/
 
 ## Use it
 
